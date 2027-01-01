@@ -53,7 +53,7 @@ jobs:
 
   appium:
     name: appium
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - name: Checkout repository
@@ -86,12 +86,12 @@ jobs:
       - name: Run 400 Appium Android E2E test cases on Emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 33
-          target: google_apis
-          arch: arm64
+          api-level: 30
+          target: default
+          arch: x86_64
           ram-size: 2048M
           disable-animations: true
-          emulator-options: -no-window -no-audio -no-boot-anim
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -accel off
           script: |
             appium --port 4723 &
             sleep 5
@@ -133,7 +133,14 @@ jobs:
           extensions: mysqli
 
       - name: Initialize MySQL schema
-        run: mysql -h 127.0.0.1 -u root cybershield < tests/db/init.sql
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq default-mysql-client
+          for i in $(seq 1 30); do
+            if mysqladmin ping -h 127.0.0.1 -u root --silent; then break; fi
+            sleep 2
+          done
+          mysql -h 127.0.0.1 -u root cybershield < tests/db/init.sql
 
       - name: Install test dependencies
         run: |
@@ -184,7 +191,14 @@ jobs:
           extensions: mysqli
 
       - name: Initialize MySQL schema
-        run: mysql -h 127.0.0.1 -u root cybershield < tests/db/init.sql
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq default-mysql-client
+          for i in $(seq 1 30); do
+            if mysqladmin ping -h 127.0.0.1 -u root --silent; then break; fi
+            sleep 2
+          done
+          mysql -h 127.0.0.1 -u root cybershield < tests/db/init.sql
 
       - name: Install and build web app
         run: |
