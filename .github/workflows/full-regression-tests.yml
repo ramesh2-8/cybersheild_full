@@ -112,15 +112,6 @@ jobs:
   security:
     name: security
     runs-on: ubuntu-latest
-    services:
-      mysql:
-        image: mariadb:10.11
-        env:
-          MARIADB_ALLOW_EMPTY_PASSWORD: 'yes'
-          MARIADB_DATABASE: cybershield
-        ports:
-          - 3306:3306
-        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=10s --health-timeout=5s --health-retries=5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -136,14 +127,12 @@ jobs:
           php-version: '8.2'
           extensions: mysqli
 
-      - name: Initialize MySQL schema
+      - name: Setup MariaDB & initialize schema
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq default-mysql-client
-          for i in $(seq 1 30); do
-            if mysqladmin ping -h 127.0.0.1 -u root --silent; then break; fi
-            sleep 2
-          done
+          sudo apt-get install -y -qq mariadb-server default-mysql-client
+          sudo systemctl start mariadb
+          sudo mysql -e "CREATE DATABASE IF NOT EXISTS cybershield; ALTER USER 'root'@'localhost' IDENTIFIED VIA mysql_native_password USING PASSWORD(''); CREATE USER IF NOT EXISTS 'root'@'127.0.0.1' IDENTIFIED BY ''; GRANT ALL PRIVILEGES ON *.* TO 'root'@'127.0.0.1' WITH GRANT OPTION; FLUSH PRIVILEGES;"
           mysql -h 127.0.0.1 -u root cybershield < tests/db/init.sql
 
       - name: Install test dependencies
@@ -171,15 +160,6 @@ jobs:
   load:
     name: load
     runs-on: ubuntu-latest
-    services:
-      mysql:
-        image: mariadb:10.11
-        env:
-          MARIADB_ALLOW_EMPTY_PASSWORD: 'yes'
-          MARIADB_DATABASE: cybershield
-        ports:
-          - 3306:3306
-        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=10s --health-timeout=5s --health-retries=5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -195,14 +175,12 @@ jobs:
           php-version: '8.2'
           extensions: mysqli
 
-      - name: Initialize MySQL schema
+      - name: Setup MariaDB & initialize schema
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq default-mysql-client
-          for i in $(seq 1 30); do
-            if mysqladmin ping -h 127.0.0.1 -u root --silent; then break; fi
-            sleep 2
-          done
+          sudo apt-get install -y -qq mariadb-server default-mysql-client
+          sudo systemctl start mariadb
+          sudo mysql -e "CREATE DATABASE IF NOT EXISTS cybershield; ALTER USER 'root'@'localhost' IDENTIFIED VIA mysql_native_password USING PASSWORD(''); CREATE USER IF NOT EXISTS 'root'@'127.0.0.1' IDENTIFIED BY ''; GRANT ALL PRIVILEGES ON *.* TO 'root'@'127.0.0.1' WITH GRANT OPTION; FLUSH PRIVILEGES;"
           mysql -h 127.0.0.1 -u root cybershield < tests/db/init.sql
 
       - name: Install and build web app
