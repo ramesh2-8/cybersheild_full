@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS evidence (
   evidence_type VARCHAR(100) DEFAULT 'document',
   file_path VARCHAR(500) DEFAULT '',
   description TEXT,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS forensics_analysis (
@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS forensics_analysis (
   tool_type VARCHAR(100) DEFAULT 'metadata',
   file_path VARCHAR(500) DEFAULT '',
   analysis_result TEXT,
+  confidence_score FLOAT DEFAULT 0,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -63,6 +64,7 @@ CREATE TABLE IF NOT EXISTS tasks (
   description TEXT,
   priority VARCHAR(50) DEFAULT 'medium',
   status VARCHAR(50) DEFAULT 'pending',
+  due_date VARCHAR(50) DEFAULT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
