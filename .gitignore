@@ -1,0 +1,12 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Backend uploads (keep folder structure)
+backend/uploads/*
+!backend/uploads/.gitkeep
+!backend/uploads/forensics/
+backend/uploads/forensics/*
+!backend/uploads/forensics/.gitkeep

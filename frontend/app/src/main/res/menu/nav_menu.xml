@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_dashboard"
+            android:icon="@drawable/ic_dashboard"
+            android:title="Dashboard" />
+        <item
+            android:id="@+id/nav_cases"
+            android:icon="@drawable/ic_cases"
+            android:title="Cases" />
+        <item
+            android:id="@+id/nav_evidence"
+            android:icon="@drawable/ic_evidence"
+            android:title="Evidence" />
+        <item
+            android:id="@+id/nav_forensics"
+            android:icon="@drawable/ic_forensics"
+            android:title="Forensics" />
+        <item
+            android:id="@+id/nav_awareness"
+            android:icon="@drawable/ic_awareness"
+            android:title="Awareness" />
+        <item
+            android:id="@+id/nav_tools"
+            android:icon="@drawable/ic_tools"
+            android:title="Tools" />
+        <item
+            android:id="@+id/nav_reports"
+            android:icon="@drawable/ic_reports"
+            android:title="Reports" />
+        <item
+            android:id="@+id/nav_profile"
+            android:icon="@drawable/ic_profile"
+            android:title="Profile" />
+    </group>
+
+    <item android:title="">
+        <menu>
+            <item
+                android:id="@+id/nav_logout"
+                android:icon="@drawable/ic_logout"
+                android:title="Logout" />
+        </menu>
+    </item>
+
+</menu>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer Cyber Shield -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,23 L29,34 V51.5 C29,67.2 39.6,81.8 54,85.5 C68.4,81.8 79,67.2 79,51.5 V34 L54,23 Z" />
+    <!-- Inner Navy Shield Split -->
+    <path
+        android:fillColor="#1E3A8A"
+        android:pathData="M54,28.5 L34,37.3 V51.5 C34,64.2 42.6,76.1 54,79.5 V28.5 Z" />
+    <!-- Accent Indigo Highlight -->
+    <path
+        android:fillColor="#7C4DFF"
+        android:pathData="M54,28.5 V79.5 C65.4,76.1 74,64.2 74,51.5 V37.3 L54,28.5 Z" />
+    <!-- Central Shield Core -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,43 A9,9 0 1,0 54,61 A9,9 0 1,0 54,43 Z M54,47 A5,5 0 1,1 54,57 A5,5 0 1,1 54,47 Z" />
+</vector>

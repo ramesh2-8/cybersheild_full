@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Cyber Shield Unified Design System -->
+    <color name="cs_primary">#1E3A8A</color>
+    <color name="cs_primary_dark">#0F172A</color>
+    <color name="cs_primary_light">#3B82F6</color>
+    <color name="cs_accent">#7C4DFF</color>
+    <color name="cs_accent_dark">#651FFF</color>
+
+    <color name="cs_background">#F4F6F9</color>
+    <color name="cs_surface">#FFFFFF</color>
+    <color name="cs_border">#E2E8F0</color>
+
+    <color name="cs_text_primary">#1E293B</color>
+    <color name="cs_text_secondary">#64748B</color>
+
+    <color name="cs_status_success">#16A34A</color>
+    <color name="cs_status_warning">#D97706</color>
+    <color name="cs_status_danger">#DC2626</color>
+</resources>
