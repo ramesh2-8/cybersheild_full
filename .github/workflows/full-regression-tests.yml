@@ -53,7 +53,8 @@ jobs:
 
   appium:
     name: appium
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -87,9 +88,10 @@ jobs:
         with:
           api-level: 33
           target: google_apis
-          arch: x86_64
+          arch: arm64
           ram-size: 2048M
-          profile: Nexus 6
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim
           script: |
             appium --port 4723 &
             sleep 5
@@ -106,6 +108,15 @@ jobs:
   security:
     name: security
     runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_DATABASE: cybershield
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -121,6 +132,9 @@ jobs:
           php-version: '8.2'
           extensions: mysqli
 
+      - name: Initialize MySQL schema
+        run: mysql -h 127.0.0.1 -u root cybershield < tests/db/init.sql
+
       - name: Install test dependencies
         run: |
           cd tests
@@ -128,7 +142,7 @@ jobs:
 
       - name: Run 400 Security test cases
         run: |
-          php -S 127.0.0.1:8000 -t backend &
+          DB_HOST=127.0.0.1 DB_NAME=cybershield DB_USER=root DB_PASS="" php -S 127.0.0.1:8000 -t backend &
           PHP_PID=$!
           sleep 2
           cd tests
@@ -145,6 +159,15 @@ jobs:
   load:
     name: load
     runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_DATABASE: cybershield
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -160,6 +183,9 @@ jobs:
           php-version: '8.2'
           extensions: mysqli
 
+      - name: Initialize MySQL schema
+        run: mysql -h 127.0.0.1 -u root cybershield < tests/db/init.sql
+
       - name: Install and build web app
         run: |
           cd web
@@ -173,7 +199,7 @@ jobs:
 
       - name: Run 400 Load & Performance test cases
         run: |
-          php -S 127.0.0.1:8000 -t backend &
+          DB_HOST=127.0.0.1 DB_NAME=cybershield DB_USER=root DB_PASS="" php -S 127.0.0.1:8000 -t backend &
           PHP_PID=$!
           cd web
           npx vite preview --port 4173 --host 127.0.0.1 &
