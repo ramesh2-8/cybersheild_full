@@ -10,3 +10,7 @@ backend/uploads/*
 !backend/uploads/forensics/
 backend/uploads/forensics/*
 !backend/uploads/forensics/.gitkeep
+
+# QA Tests
+tests/node_modules/
+tests/reports/

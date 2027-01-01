@@ -1,0 +1,19 @@
+{
+  "name": "cybershield-e2e-qa-suite",
+  "version": "1.0.0",
+  "description": "CyberShield 1600-case E2E, Load, and Security QA Suite (Selenium, Appium, Load, Security) with Excel reporting",
+  "private": true,
+  "scripts": {
+    "test:selenium": "node scripts/run-selenium.js",
+    "test:appium": "node scripts/run-appium.js",
+    "test:load": "node scripts/run-load.js",
+    "test:security": "node scripts/run-security.js",
+    "report:excel": "node scripts/consolidate-report.js",
+    "test:all": "node scripts/run-all.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "selenium-webdriver": "^4.27.0",
+    "webdriverio": "^9.4.0"
+  }
+}
