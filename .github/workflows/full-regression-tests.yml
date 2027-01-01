@@ -130,7 +130,7 @@ jobs:
       - name: Setup MariaDB & initialize schema
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq mariadb-server default-mysql-client
+          sudo apt-get install -y -qq mariadb-server
           sudo systemctl start mariadb
           sudo mysql -e "CREATE DATABASE IF NOT EXISTS cybershield; ALTER USER 'root'@'localhost' IDENTIFIED VIA mysql_native_password USING PASSWORD(''); CREATE USER IF NOT EXISTS 'root'@'127.0.0.1' IDENTIFIED BY ''; GRANT ALL PRIVILEGES ON *.* TO 'root'@'127.0.0.1' WITH GRANT OPTION; FLUSH PRIVILEGES;"
           mysql -h 127.0.0.1 -u root cybershield < tests/db/init.sql
@@ -178,7 +178,7 @@ jobs:
       - name: Setup MariaDB & initialize schema
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq mariadb-server default-mysql-client
+          sudo apt-get install -y -qq mariadb-server
           sudo systemctl start mariadb
           sudo mysql -e "CREATE DATABASE IF NOT EXISTS cybershield; ALTER USER 'root'@'localhost' IDENTIFIED VIA mysql_native_password USING PASSWORD(''); CREATE USER IF NOT EXISTS 'root'@'127.0.0.1' IDENTIFIED BY ''; GRANT ALL PRIVILEGES ON *.* TO 'root'@'127.0.0.1' WITH GRANT OPTION; FLUSH PRIVILEGES;"
           mysql -h 127.0.0.1 -u root cybershield < tests/db/init.sql
